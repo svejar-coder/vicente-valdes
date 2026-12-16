@@ -37,7 +37,7 @@ input,select,textarea{font:inherit}
     <img src="assets/aereo-edificio.jpg" alt="Vista aérea del Edificio Vicente Valdés: el edificio en L abraza los jardines, la piscina y los senderos" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%">
     <div style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; padding: 48px 24px; display: flex; justify-content: flex-end">
       <div style="max-width: 400px; background: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-        <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2F5D50">5 departamentos disponibles</p>
+        <p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2F5D50" id="hero-disp">5 departamentos disponibles</p>
         <h1 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 31px; line-height: 1.1; letter-spacing: -0.02em">Vive entre jardines, con la cordillera de fondo</h1>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3B413D">2 y 3 dormitorios, todos con 2 baños y terraza. Piscina, quinchos, gimnasio y sala multiuso.</p>
         <p style="margin: 0; font-size: 14px; color: #5A615C">Inés de Suárez 7990, La Florida · a 12 min a pie del Metro Vicente Valdés</p>
@@ -87,7 +87,7 @@ input,select,textarea{font:inherit}
     <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
       <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2F5D50">Departamentos</p>
       <h2 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.12; letter-spacing: -0.02em">Elige tu departamento</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3B413D">Tres plantas distintas, en pisos 2, 4, 5 y 7. Selecciona una unidad para ver su planta y sus características.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3B413D"><span id="units-intro">Tres plantas distintas, en pisos 3, 4, 5 y 7.</span> Selecciona una unidad para ver su planta y sus características.</p>
     </div>
 
     <div id="units" role="group" aria-label="Unidades disponibles" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
@@ -96,12 +96,12 @@ input,select,textarea{font:inherit}
 
     <div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 28px; align-items: stretch">
       <div style="flex: 999 1 560px; min-width: 0; background: #F3F1ED; border-radius: 20px; padding: 24px; display: flex; align-items: center; justify-content: center">
-        <img id="sel-plan" src="assets/planta-201-702.jpg" alt="Planta del departamento 201, con mobiliario referencial" style="width: 100%; height: auto; max-height: 560px; object-fit: contain">
+        <img id="sel-plan" src="assets/planta-201-702.jpg" alt="Planta del departamento 302, con mobiliario referencial" style="width: 100%; height: auto; max-height: 560px; object-fit: contain">
       </div>
       <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
         <div style="display: flex; flex-direction: column; gap: 6px">
-          <p id="sel-piso" style="margin: 0; font-size: 14px; color: #5A615C">Piso 2</p>
-          <h3 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Departamento <span id="sel-id">201</span></h3>
+          <p id="sel-piso" style="margin: 0; font-size: 14px; color: #5A615C">Piso 3</p>
+          <h3 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Departamento <span id="sel-id">302</span></h3>
           <p id="sel-tipo" style="margin: 0; font-size: 17px; color: #3B413D">2 dormitorios · 2 baños</p>
         </div>
         <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
@@ -115,7 +115,8 @@ input,select,textarea{font:inherit}
           </div>
           <div style="border: 1px solid #E4E1DA; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
             <span style="font-size: 13px; color: #5A615C">Orientación</span>
-            <span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">[ORIENTACIÓN]</span>
+            <span id="sel-ori" style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px"></span>
+            <span id="sel-ori-det" style="font-size: 13px; line-height: 1.4; color: #5A615C"></span>
           </div>
           <div style="border: 1px solid #E4E1DA; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
             <span style="font-size: 13px; color: #5A615C">Estacionamiento / bodega</span>
@@ -126,9 +127,9 @@ input,select,textarea{font:inherit}
         <div style="border-top: 1px solid #E4E1DA; padding-top: 20px; display: flex; flex-direction: column; gap: 14px">
           <div style="display: flex; flex-direction: column; gap: 2px">
             <span style="font-size: 13px; color: #5A615C">Precio</span>
-            <span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 28px">UF [PRECIO]</span>
+            <span id="sel-precio" style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 28px">Consultar</span>
           </div>
-          <a href="#contacto" style="text-decoration: none; text-align: center; color: #FFFFFF; background: #2F5D50; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px">Quiero visitar el <span id="sel-id2">201</span></a>
+          <a href="#contacto" style="text-decoration: none; text-align: center; color: #FFFFFF; background: #2F5D50; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px">Quiero visitar el <span id="sel-id2">302</span></a>
         </div>
       </div>
     </div>
@@ -241,7 +242,7 @@ input,select,textarea{font:inherit}
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; grid-column: span 2">Departamento de interés
           <select name="depto" style="min-height: 48px; padding: 0 12px; border: 1.5px solid #CFCBC2; border-radius: 12px; font-size: 16px; background: #FFFFFF">
             <option>Cualquiera</option>
-            <option>Depto 201 · 2D 2B</option>
+            <option>Depto 302 · 2D 2B</option>
             <option>Depto 404 · 3D 2B</option>
             <option>Depto 511 · 2D 2B</option>
             <option>Depto 702 · 2D 2B</option>
@@ -284,35 +285,59 @@ input,select,textarea{font:inherit}
 
 <script>
 (function(){
-  var data=[
-    {id:'201',short:'2D · 2B · piso 2',piso:'Piso 2',tipo:'2 dormitorios · 2 baños',plan:'assets/planta-201-702.jpg',r:'A',util:'56,80 m²',terr:'9,64 m²'},
-    {id:'404',short:'3D · 2B · piso 4',piso:'Piso 4',tipo:'3 dormitorios · 2 baños',plan:'assets/planta-404-704.jpg',r:'B',util:'75,93 m²',terr:'18,35 m²'},
-    {id:'511',short:'2D · 2B · piso 5',piso:'Piso 5',tipo:'2 dormitorios · 2 baños',plan:'assets/planta-511.jpg',r:'C',util:'59,87 m²',terr:'14,36 m²'},
-    {id:'702',short:'2D · 2B · piso 7',piso:'Piso 7',tipo:'2 dormitorios · 2 baños',plan:'assets/planta-201-702.jpg',r:'A',util:'57,35 m²',terr:'9,64 m²'},
-    {id:'704',short:'3D · 2B · piso 7',piso:'Piso 7',tipo:'3 dormitorios · 2 baños',plan:'assets/planta-404-704.jpg',r:'B',util:'75,93 m²',terr:'18,35 m²'}];
-  var R={A:['Living-comedor central con salida a terraza','Dormitorios separados a cada lado del living','Cocina integrada al comedor','Espacio para lavadora'],
-    B:['Living-comedor amplio con barra','Terraza en L que conecta el living con el dormitorio principal','Cocina lineal con logia','Dormitorio principal y dos dormitorios secundarios'],
-    C:['Terraza amplia a lo largo del living-comedor','Dormitorio principal con balcón propio','Cocina lineal abierta','Logia independiente']};
-  var box=document.getElementById('units');
+  // Las unidades vienen de la plataforma de seguimiento (solo las disponibles). Si no responde, se usa esta copia.
+  var API='https://tkyqhycwzlaqpqbzosbk.supabase.co/rest/v1/rpc/landing_unidades',
+      KEY='sb_publishable_lfsMGNHyfP_IjAgJOO0THQ_vIoI666N', PROYECTO='7392ddb2-76a9-4466-8f50-2af8951b8727';
+  var A=['Living-comedor central con salida a terraza','Dormitorios separados a cada lado del living','Cocina integrada al comedor','Espacio para lavadora'],
+    B=['Living-comedor amplio con barra','Terraza en L que conecta el living con el dormitorio principal','Cocina lineal con logia','Dormitorio principal y dos dormitorios secundarios'];
+  var respaldo=[
+    {codigo:'302',piso:3,dormitorios:2,banos:2,sup_util:57.35,sup_terraza:9.64,orientacion:'Oriente',vista:'Al patio interior de jardines y piscina',planta_url:'assets/planta-201-702.jpg',rasgos:A},
+    {codigo:'404',piso:4,dormitorios:3,banos:2,sup_util:75.93,sup_terraza:18.35,orientacion:'Norponiente (living, comedor y terraza grande al poniente; dormitorio principal y terraza chica al norte)',vista:'Hacia la calle (antejardín poniente)',planta_url:'assets/planta-404-704.jpg',rasgos:B},
+    {codigo:'511',piso:5,dormitorios:2,banos:2,sup_util:59.87,sup_terraza:18.01,orientacion:'Sur (living, comedor y terraza grande); dormitorio principal con balcón al oriente',vista:'Hacia la calle (antejardín sur)',planta_url:'assets/planta-511.jpg',rasgos:['Terraza amplia a lo largo del living-comedor (14,36 m²)','Dormitorio principal con balcón propio (3,65 m²)','Cocina lineal abierta','Logia independiente']},
+    {codigo:'702',piso:7,dormitorios:2,banos:2,sup_util:57.35,sup_terraza:9.64,orientacion:'Oriente',vista:'Al patio interior de jardines y piscina; por la altura, posible vista a la cordillera (confirmar en la visita)',planta_url:'assets/planta-201-702.jpg',rasgos:A},
+    {codigo:'704',piso:7,dormitorios:3,banos:2,sup_util:75.93,sup_terraza:18.35,orientacion:'Norponiente (living, comedor y terraza grande al poniente; dormitorio principal y terraza chica al norte)',vista:'Hacia la calle (antejardín poniente)',planta_url:'assets/planta-404-704.jpg',rasgos:B}];
+  var box=document.getElementById('units'), data=[];
+  function num(n){return n==null?'':Number(n).toLocaleString('es-CL',{maximumFractionDigits:2})}
+  function txt(id,t){document.getElementById(id).textContent=t}
   function pick(id){
-    var u=data.filter(function(x){return x.id===id})[0];
+    var u=data.filter(function(x){return x.codigo===id})[0]; if(!u) return;
     box.querySelectorAll('button').forEach(function(b){
       var on=b.dataset.id===id; b.setAttribute('aria-pressed',on);
       b.style.background=on?'#1C211E':'#FFFFFF'; b.style.color=on?'#FFFFFF':'#1C211E'; b.style.borderColor=on?'#1C211E':'#CFCBC2';
       b.lastChild.style.color=on?'#D9DDD9':'#5A615C';});
-    var img=document.getElementById('sel-plan'); img.src=u.plan; img.alt='Planta del departamento '+u.id+', con mobiliario referencial';
-    document.getElementById('sel-piso').textContent=u.piso; document.getElementById('sel-id').textContent=u.id;
-    document.getElementById('sel-id2').textContent=u.id; document.getElementById('sel-tipo').textContent=u.tipo; document.getElementById('sel-util').textContent=u.util; document.getElementById('sel-terr').textContent=u.terr;
-    var ul=document.getElementById('sel-rasgos'); ul.innerHTML=''; R[u.r].forEach(function(t){var li=document.createElement('li'); li.textContent=t; ul.appendChild(li);});
+    var img=document.getElementById('sel-plan'); img.src=u.planta_url||'assets/planta-201-702.jpg'; img.alt='Planta del departamento '+u.codigo+', con mobiliario referencial';
+    txt('sel-piso','Piso '+u.piso); txt('sel-id',u.codigo); txt('sel-id2',u.codigo);
+    txt('sel-tipo',u.dormitorios+' dormitorios · '+u.banos+' baños');
+    txt('sel-util',u.sup_util?num(u.sup_util)+' m²':'Consultar'); txt('sel-terr',u.sup_terraza?num(u.sup_terraza)+' m²':'—');
+    var o=(u.orientacion||'').trim(), ppal=o.split(/ \(|;/)[0].trim(),
+        det=o.slice(ppal.length).replace(/^\s*\(/,'').replace(/\)\s*;\s*/g,'; ').replace(/\)\s*$/,'').replace(/^\s*;\s*/,'').trim();
+    txt('sel-ori',ppal||'Consultar'); txt('sel-ori-det',det?det.charAt(0).toUpperCase()+det.slice(1):'');
+    txt('sel-precio',u.precio_uf?'UF '+num(u.precio_uf):'Consultar');
+    var ul=document.getElementById('sel-rasgos'); ul.innerHTML='';
+    (u.vista?['Vista: '+u.vista.charAt(0).toLowerCase()+u.vista.slice(1)]:[]).concat(u.rasgos).forEach(function(t){var li=document.createElement('li'); li.textContent=t; ul.appendChild(li);});
   }
-  data.forEach(function(u){
-    var b=document.createElement('button'); b.type='button'; b.dataset.id=u.id;
-    b.setAttribute('style','min-height: 52px; padding: 10px 22px; border-radius: 14px; border: 1.5px solid #CFCBC2; background: #FFFFFF; color: #1C211E; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: inherit');
-    var a=document.createElement('span'); a.setAttribute('style','font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px'); a.textContent='Depto '+u.id;
-    var c=document.createElement('span'); c.setAttribute('style','font-size: 13px'); c.textContent=u.short;
-    b.appendChild(a); b.appendChild(c); b.addEventListener('click',function(){pick(u.id)}); box.appendChild(b);
-  });
-  pick('201');
+  function mostrar(lista){
+    data=lista.map(function(u){u.rasgos=u.rasgos||(u.descripcion||'').split('\n').map(function(t){return t.trim()}).filter(Boolean); return u;});
+    box.innerHTML='';
+    data.forEach(function(u){
+      var b=document.createElement('button'); b.type='button'; b.dataset.id=u.codigo;
+      b.setAttribute('style','min-height: 52px; padding: 10px 22px; border-radius: 14px; border: 1.5px solid #CFCBC2; background: #FFFFFF; color: #1C211E; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: inherit');
+      var a=document.createElement('span'); a.setAttribute('style','font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px'); a.textContent='Depto '+u.codigo;
+      var c=document.createElement('span'); c.setAttribute('style','font-size: 13px'); c.textContent=u.dormitorios+'D · '+u.banos+'B · piso '+u.piso;
+      b.appendChild(a); b.appendChild(c); b.addEventListener('click',function(){pick(u.codigo)}); box.appendChild(b);
+    });
+    var pisos=data.map(function(u){return u.piso}).filter(function(p,i,arr){return arr.indexOf(p)===i}).sort(function(x,y){return x-y});
+    txt('units-intro', data.length?(data.length===1?'Queda un departamento disponible, en el piso '+pisos[0]+'.':data.length+' departamentos disponibles, en pisos '+pisos.slice(0,-1).join(', ')+(pisos.length>1?' y ':'')+pisos[pisos.length-1]+'.'):'Por ahora no quedan departamentos disponibles: escríbenos y te avisamos si se libera alguno.');
+    var sel=document.querySelector('select[name="depto"]');
+    if(sel){ sel.innerHTML=''; ['Cualquiera'].concat(data.map(function(u){return 'Depto '+u.codigo+' · '+u.dormitorios+'D '+u.banos+'B'})).forEach(function(t){var op=document.createElement('option'); op.textContent=t; sel.appendChild(op);}); }
+    if(data.length) txt('hero-disp',data.length===1?'Último departamento disponible':data.length+' departamentos disponibles');
+    if(data.length) pick(data[0].codigo);
+  }
+  mostrar(respaldo.slice());
+  fetch(API,{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:JSON.stringify({p_proyecto:PROYECTO})})
+    .then(function(r){if(!r.ok) throw r; return r.json()})
+    .then(function(lista){ if(Array.isArray(lista)){ var actual=document.getElementById('sel-id').textContent; mostrar(lista); if(lista.some(function(u){return u.codigo===actual})) pick(actual); } })
+    .catch(function(){});
   // lightbox
   var fotos=[].map.call(document.querySelectorAll('[data-lb]'),function(b){var i=b.querySelector('img');return {src:i.getAttribute('src'),alt:i.alt,title:b.getAttribute('aria-label').replace('Ampliar foto: ','')}});
   var lb=document.getElementById('lb'),cur=-1,last=null;
