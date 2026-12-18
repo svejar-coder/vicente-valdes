@@ -222,7 +222,7 @@ input,select,textarea{font:inherit}
         <h2 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 38px; line-height: 1.12; letter-spacing: -0.02em">Agenda tu visita</h2>
         <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D9DDD9">Completa tus datos y se abrirá WhatsApp con el mensaje listo para Elsa. Solo tienes que presionar enviar.</p>
         <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 8px; font-size: 16px">
-          <a href="https://wa.me/15556570186?text=Hola%20Elsa%2C%20me%20interesa%20conocer%20los%20departamentos%20del%20Edificio%20Vicente%20Vald%C3%A9s" target="_blank" rel="noopener" style="text-decoration: none; background: #25D366; color: #0B2E17; padding: 14px 22px; border-radius: 999px; font-weight: 600; align-self: flex-start">Escribir por WhatsApp · +1 555 657 0186</a>
+          <a href="https://wa.me/15556570186?text=Hola%20Elsa%2C%20me%20interesa%20conocer%20los%20departamentos%20del%20Edificio%20Vicente%20Vald%C3%A9s" target="_blank" rel="noopener" style="text-decoration: none; background: #25D366; color: #0B2E17; padding: 14px 22px; border-radius: 999px; font-weight: 600; align-self: flex-start">Escribir por WhatsApp</a>
           <a href="mailto:elsa.vallejos@gmail.com?subject=Edificio%20Vicente%20Vald%C3%A9s" style="color: #FFFFFF">elsa.vallejos@gmail.com</a>
           <span style="color: #D9DDD9">Atiende: Elsa Vallejos</span>
         </div>
@@ -376,6 +376,28 @@ input,select,textarea{font:inherit}
     msg.style.display='block'; msg.style.color='#2F5D50';
     msg.innerHTML='Se abrió WhatsApp con tus datos: solo presiona enviar. Si no se abrió, <a href="'+url.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" style="color:#2F5D50;font-weight:600">toca aquí</a>.';
   });
+})();
+</script>
+<!-- Botón flotante de WhatsApp: acompaña el scroll y se oculta al llegar a "Agenda tu visita" -->
+<style>
+  #wa-flot { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 90; display: flex; align-items: center; gap: 10px;
+    background: #25D366; color: #0B2E17; text-decoration: none; font: 600 16px/1 Inter, system-ui, sans-serif; padding: 14px 20px 14px 16px;
+    border-radius: 999px; box-shadow: 0 8px 24px rgba(12, 15, 13, 0.28); transition: opacity .25s, transform .25s; }
+  #wa-flot:hover { transform: translateY(-2px); }
+  #wa-flot:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  #wa-flot.oculto { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  #wa-flot svg { width: 24px; height: 24px; flex: none; }
+  @media (max-width: 560px) { #wa-flot { padding: 16px; } #wa-flot span { display: none; } }
+</style>
+<a id="wa-flot" href="https://wa.me/15556570186?text=Hola%20Elsa%2C%20me%20interesa%20conocer%20los%20departamentos%20del%20Edificio%20Vicente%20Vald%C3%A9s" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></svg>
+  <span>Escribir por WhatsApp</span>
+</a>
+<script>
+(function(){
+  var b = document.getElementById('wa-flot'), c = document.getElementById('contacto');
+  if (!b || !c || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){ b.classList.toggle('oculto', e[0].isIntersecting); }, { threshold: 0.15 }).observe(c);
 })();
 </script>
 </body>
